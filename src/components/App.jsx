@@ -1,4 +1,8 @@
+// src/components/App.jsx
 import Form from "./Form";
+
+// Basic container component for our app.
+// Nothing fancy — just displays the form and a heading.
 function App() {
   return (
     <div>
@@ -8,4 +12,4 @@ function App() {
   );
 }
 
-export default App
+export default App;

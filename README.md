@@ -104,3 +104,54 @@ The application passes all test suites.
 Ensure the application:
 - **Persists user data between refreshes.**
 - **Has a functional custom hook (`useLocalStorage`).**
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+Module 5 – Optimization and Reusability in Software Development
+Lab – Form Storage (Custom Hooks)
+
+Overview
+This lab focused on building a custom React hook that saves and retrieves form data using the browser’s localStorage. The goal was to make input values stay between refreshes without using a backend. The exercise also reinforced how to reuse logic across components with custom hooks.
+
+Key Concepts
+• Custom hooks are plain JS functions that can use React hooks like useState and useEffect.
+• They make code reusable by moving shared logic out of components.
+• All custom hooks must start with “use”.
+• LocalStorage is a browser API that stores data persistently as key/value pairs (string only).
+• Useful methods: localStorage.getItem(), localStorage.setItem(), localStorage.removeItem().
+
+Hook Breakdown (useLocalStorage.js)
+
+Parameters: key (the localStorage key name), initialValue (default if nothing is saved).
+
+State initialization: checks localStorage for the key; uses that if found, otherwise uses initialValue or null.
+
+useEffect: runs every time the key or value changes and keeps localStorage updated.
+
+Returns an array [state, setState] just like useState so we can read and write values in components.
+
+Form Component Summary (Form.jsx)
+• Uses useLocalStorage twice to manage name and serviceNumber.
+• When the user types, both React state and localStorage update immediately.
+• On reload, the inputs are pre-filled from saved data.
+• Displays a simple welcome message if a name is stored.
+
+How It Works
+
+User types in the form.
+
+setState updates both the component state and localStorage.
+
+When the page reloads, the hook reads from localStorage first.
+
+The saved values appear automatically.
+
+Commands
+npm install
+npm run dev
+npm run test
+
+What I Learned
+• How to write and reuse a custom hook.
+• How to sync React state with side effects through useEffect.
+• How to safely use browser storage inside React components.
+• The importance of modular, reusable, and testable code for scalability.
